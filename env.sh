@@ -40,7 +40,7 @@ paxreconfigure() {
 
 paxpush() {
 	if [ "$#" -lt 2 ]; then
-		echo "[*] usage: paxpush <local source 1> <local source 2> .. <device destination>"
+		echo "[!] usage: paxpush <local source 1> <local source 2> .. <device destination>"
 		return
 	fi
 
@@ -123,6 +123,21 @@ paxdump() {
 	$env_xcb dump $1 $2
 }
 
+paxblink() {
+	$env_xcb blink
+}
+
+paxscreenshot() {
+	$env_xcb framebuffer $1
+}
+
+paxsettime() {
+	$env_xcb settime $1
+}
+
+paxlogcat() {
+	$env_xcb logcat $1
+}
 
 
 _AUTOCOMP_CACHE_DIR=''

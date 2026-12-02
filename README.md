@@ -116,7 +116,37 @@ paxdump <dump name> [optional: device path to dump]
 #eg. paxdump mydump
 ```
 
+
 The resulting dump will be stored in `dumps/<dump name>` inside the working directory.
+
+### paxblink
+Command for blinking the LCD backlight on the terminal for as long as the command runs
+```bash
+paxblink
+```
+
+### paxscreenshot
+Command for taking a screenshot of the terminal display in the BMP format
+```bash
+paxscreenshot [optional: filename]
+#eg. paxscreenshot my_pax.bmp
+#or just use: paxscreenshot
+```
+
+### paxsettime
+Command for setting the current *(or specified)* time on your terminal
+```bash
+paxsettime [optional: time in the YYYYMMDDHHMMSS format]
+#eg. paxsettime
+#or: paxsettime 20771125213700
+```
+
+### paxlogcat
+Command for displaying logs from the terminal
+```bash
+paxlogcat
+#eg. paxlogcat
+```
 
 ## Credits & license
 * **[giulio @lsd-cat](https://github.com/lsd-cat)** for writing the original implementation

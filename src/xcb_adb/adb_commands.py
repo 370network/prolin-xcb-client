@@ -390,12 +390,23 @@ class AdbCommands(object):
           options: Arguments to pass to 'logcat'.
           timeout_ms: Maximum time to allow the command to run.
         """
-        return self.StreamingShell('logcat %s' % options, timeout_ms)
+        return self.protocol_handler.StreamingCommand(
+        	self._handle, service=b'logcat', timeout_ms=timeout_ms)
         
     def Devinfo(self, timeout_ms=None):
         """ Fetches terminal devinfo
         """
         return self.protocol_handler.Command(self._handle, service=b'devinfo')
+
+    def Disableme(self, timeout_ms=None):
+        """ Turns off the XCB service on the terminal
+        """
+        return self.protocol_handler.Command(self._handle, service=b'disableme')
+
+    def Blink(self, timeout_ms=None):
+        """ Presumably blinks the LEDs on the terminal (not applicable to the S920)
+        """
+        return self.protocol_handler.Command(self._handle, service=b'blink')
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

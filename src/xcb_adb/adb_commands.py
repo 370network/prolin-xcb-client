@@ -553,6 +553,14 @@ class AdbCommands(object):
         
         reply = b"".join(connection.ReadUntilClose())
         print(reply.decode("utf-8", errors="replace"))
+        
+    def GetMaxpayload(self, options, timeout_ms=None):
+        """ Gets the max payload (I assume xcbd payload size?)
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'get-maxpayload:', timeout_ms=timeout_ms)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace").strip())
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

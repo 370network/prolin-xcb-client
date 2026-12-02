@@ -241,6 +241,9 @@ def handle_command(args, extra_args):
 		
 	elif command == 'snkey':
 		device.Snkey(options=extra_args)
+		
+	elif command == 'get-maxpayload':
+		device.GetMaxpayload(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -277,7 +280,7 @@ def main():
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
 		"env-set", "gettime", "settime", "get-usb-mode",
-		"set-usb-mode", "snkey"
+		"set-usb-mode", "snkey", "get-maxpayload"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

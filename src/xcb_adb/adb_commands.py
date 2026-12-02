@@ -517,7 +517,7 @@ class AdbCommands(object):
 
     def GetUSBmode(self, options, timeout_ms=None):
         """ Gets the USB mode of the terminal
-        	0: "Default", 1: "POSVCOM New ID", 2: "CDC Mode"
+        	0: "Default", 1: "POSVCOM New ID", 2: "CDC Mode" ???
         """
         connection = self.protocol_handler.Open(self._handle, destination=b'get-usb-mode:', timeout_ms=timeout_ms)
         
@@ -538,18 +538,20 @@ class AdbCommands(object):
         	"get-state", "set-state" or "export"
         """
         connection = self.protocol_handler.Open(self._handle, destination=b'snkey:', timeout_ms=timeout_ms)
-        option = b''
+        option = b' '
         if options:
-        	option += str(options[0]).encode("utf-8")
+        	option = str(options[0]).encode("utf-8")
         connection.Write(option)
         
-        if options[0] == "set-state":
-        	if len(options) == 1:
-        	    print("[!] Missing value for set-state!")
-        	    return
-        	else:
-        	    state = b'' + str(options[1]).encode("utf-8")
-        	    connection.Write(state)
+        state = b' '
+        if options:
+        	if options[0] == "set-state":
+        		if len(options) == 1:
+        		    print("[!] Missing value for set-state!")
+        		    return
+        		else:
+        		    state = str(options[1]).encode("utf-8")
+        		connection.Write(state)
         
         reply = b"".join(connection.ReadUntilClose())
         print(reply.decode("utf-8", errors="replace"))

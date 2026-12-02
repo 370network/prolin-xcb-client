@@ -26,8 +26,48 @@ Proceed with running the following, each time you need to use xcb
 ```
 on all platforms to get the necessary commands and helpers.
 
+## Script output
+This is the current script parameter list, it includes additional operations that we didn't translate into commands as their usage is rarely justified for normal usage.
+```tsx
+paxclient [-h] [-s SERIAL] [-c IP] [-t TIMEOUT] [-r RETRY]
+Arguments:
+  -h   Shows the help list
+  -s   Use a specific serial port for connecting to the device
+  -c   Use a specific IP address for connecting to the device
+  -t   Sets the timeout interval for operations
+  -r   Sets the retry amount count
+
+Operations:
+  ls               Return a directory listing of the given path
+  pull             Pull a file from the device
+  push             Push a file or directory to the device
+  logcat           Display logs from the terminal
+  forward          Port forwarding from the terminal to your host. Not implemented, please use the original XCB client
+  get-state        Prints: offline | bootloader | device
+  dump             Creates a dump of all files on the terminal [DEPRECATED]
+  reboot           Reboot the device
+  devinfo          Fetches terminal devinfo
+  disableme        Turns off the XCB service on the terminal
+  blink            Blinks the LCD backlight on the terminal
+  framebuffer      Takes a screen grab of the device
+  env-get          Gets a registry/"environment" property value
+  env-set          Sets a registry/"environment" property value
+  gettime          Gets time from the terminal
+  settime          Sets time from the terminal
+  get-usb-mode     Gets the USB mode of the terminal
+  set-usb-mode     Sets the USB mode of the terminal. This command is not supported on the xcbd side
+  snkey            Something related to the snkey stuff, please help figure it out
+  get-maxpayload   Gets the max payload (I assume xcbd payload size?)
+  get              A different kind of a pull operation.
+  sm2cert          No idea, not implemented in xcbd
+  rki              Starts or stops the "lkiservice" on the terminal
+  lki              Identical as rki in functionality
+  telnet           Start a telnet shell from XCB
+  switch-channel   Switch channel (xcb) between "lan" and "usb". This one seems to reliably switch only from USB to LAN
+```
+
 ## Commands
-Our environment includes a few helper commands that aren't normally available if you are using the python client directly.
+Our environment also includes a few helper commands that aren't normally available if you are using the python client directly.
 
 ### paxreconfigure
 In case you plugged your terminal over USB or the IP/hostname changed, run this command to change the XCB settings

@@ -418,10 +418,15 @@ class AdbCommands(object):
         return self.protocol_handler.Command(self._handle, service=b'disableme')
 
     def Blink(self, timeout_ms=None):
-        """ Presumably blinks the LEDs on the terminal (not applicable to the S920)
+        """ Blinks the LCD backlight on the terminal
         """
-        return self.protocol_handler.Command(self._handle, service=b'blink')
+        connection = self.protocol_handler.Open(self._handle, destination=b'blink:', timeout_ms=timeout_ms)
         
+        #we need to use ReadUntil instead of ReadUntilClose because the command realistically
+        #closes instantly, xcb segfaults and the while loop that makes the brightness change dies along with it
+        reply = b"".join(connection.ReadUntil())
+        print (reply.decode("utf-8", errors="replace"))
+
     def Framebuffer(self, options, timeout_ms=None):
         """ Takes a screen grab of the device
         """

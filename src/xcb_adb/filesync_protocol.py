@@ -24,7 +24,6 @@ import struct
 import time
 
 from xcb_adb import adb_protocol
-from xcb_adb import usb_exceptions
 
 # Default mode for pushed files.
 DEFAULT_PUSH_MODE = stat.S_IFREG | stat.S_IRWXU | stat.S_IRWXG
@@ -250,7 +249,7 @@ class FileSyncConnection(object):
     def _Flush(self):
         try:
             self.adb.Write(self.send_buffer[:self.send_idx])
-        except libusb1.USBError as e:
+        except Exception as e:
             raise adb_protocol.SendFailedError(
                 'Could not send data %s' % self.send_buffer, e)
         self.send_idx = 0

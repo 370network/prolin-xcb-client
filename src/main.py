@@ -6,6 +6,7 @@ import os
 import time
 import json
 import argparse
+import sys
 
 def init_device(args):
 	device = adb_commands.AdbCommands()
@@ -269,11 +270,19 @@ def main():
 			break
 		except ConnectionError as e:
 			if 0 < attempts:
-				print("Got connection error, attempts left: {}".format(attempts))
+				print("[!] Got connection error, attempts left: {}".format(attempts))
 				attempts -= 1
 				time.sleep(5)
 			else:
 				raise e
+		except Exception as e:
+			if len(e.args) == 1 and isinstance(e.args[0], (bytes, bytearray)):
+				reason = e.args[0].decode("utf-8", errors="replace").strip()
+			else:
+				reason = str(e).strip()
+			reason = reason or type(e).__name__
+			print(f"[!] {type(e).__name__}: {reason}")
+			exit(1)
 
 if __name__ == '__main__':
 	main()

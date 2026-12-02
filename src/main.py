@@ -247,6 +247,12 @@ def handle_command(args, extra_args):
 	
 	elif command == 'sm2cert':
 		device.Sm2cert(options=extra_args)
+		
+	elif command == 'rki':
+		device.Rki(options=extra_args)
+		
+	elif command == 'lki':
+		device.Lki(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -283,7 +289,8 @@ def main():
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
 		"env-set", "gettime", "settime", "get-usb-mode",
-		"set-usb-mode", "snkey", "get-maxpayload", "sm2cert"
+		"set-usb-mode", "snkey", "get-maxpayload",
+		"sm2cert", "rki", "lki"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

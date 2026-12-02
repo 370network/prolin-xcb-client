@@ -515,6 +515,24 @@ class AdbCommands(object):
         reply = b"".join(connection.ReadUntilClose())
         print (reply.decode("utf-8", errors="replace").strip())
 
+    def GetUSBmode(self, options, timeout_ms=None):
+        """ Gets the USB mode of the terminal
+        	0: "Default", 1: "POSVCOM New ID", 2: "CDC Mode"
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'get-usb-mode:', timeout_ms=timeout_ms)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace").strip())
+        
+    def SetUSBmode(self, options, timeout_ms=None):
+        """ Would sets the USB mode of the terminal if the command was supported on the xcbd side
+        	0: "Default", 1: "POSVCOM New ID", 2: "CDC Mode"
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'set-usb-mode:', timeout_ms=timeout_ms)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print(reply.decode("utf-8", errors="replace").strip())
+
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command
             on the device, returning all output.

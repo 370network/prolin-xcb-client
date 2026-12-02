@@ -232,6 +232,12 @@ def handle_command(args, extra_args):
 		
 	elif command == 'settime':
 		device.Settime(options=extra_args)
+		
+	elif command == 'get-usb-mode':
+		device.GetUSBmode(options=extra_args)
+		
+	elif command == 'set-usb-mode':
+		device.SetUSBmode(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -267,7 +273,8 @@ def main():
 		"ls", "pull", "push", "logcat", "forward",
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
-		"env-set", "gettime", "settime"
+		"env-set", "gettime", "settime", "get-usb-mode",
+		"set-usb-mode"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

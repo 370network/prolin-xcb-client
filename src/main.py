@@ -207,6 +207,10 @@ def handle_command(args, extra_args):
 		logcat = device.Logcat(options=extra_args)
 		for line in logcat:
 			print(line)
+	
+	elif command == 'devinfo':
+		devinfo = device.Devinfo()
+		print(devinfo)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -240,7 +244,7 @@ def main():
 	parser.add_argument('-r', "--retry", type=int, default=5, dest="retry", help="How many connections retries to attempt")
 	parser.add_argument("command", choices=[
 		"ls", "pull", "push", "logcat", "forward",
-		"get-state", "dump", "reboot"
+		"get-state", "dump", "reboot", "devinfo"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

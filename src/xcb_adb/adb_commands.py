@@ -391,6 +391,11 @@ class AdbCommands(object):
           timeout_ms: Maximum time to allow the command to run.
         """
         return self.StreamingShell('logcat %s' % options, timeout_ms)
+        
+    def Devinfo(self, timeout_ms=None):
+        """ Fetches terminal devinfo
+        """
+        return self.protocol_handler.Command(self._handle, service=b'devinfo')
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

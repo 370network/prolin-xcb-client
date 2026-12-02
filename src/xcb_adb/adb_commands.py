@@ -643,6 +643,21 @@ class AdbCommands(object):
         
         reply = b"".join(connection.ReadUntilClose())
         print(reply.decode("utf-8", errors="replace").strip())
+        
+    def Get(self, options, timeout_ms=None):
+        """ the other pull function, which is not part of the installer command
+        """
+        if not options:
+            print("[!] No remote path supplied!")
+            return
+        else:
+            connection = self.protocol_handler.Open(self._handle, destination=b'get:', timeout_ms=timeout_ms)
+            path = str(options[0]).encode("utf-8")
+            connection.Write(struct.pack("<I", len(path)))
+            connection.Write(path)
+            
+            reply = b"".join(connection.ReadUntilClose())
+            print(reply.decode("utf-8", errors="replace").strip())
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

@@ -259,6 +259,9 @@ def handle_command(args, extra_args):
 		
 	elif command == 'switch-channel':
 		device.Switchchannel(options=extra_args)
+		
+	elif command == 'get':
+		device.Get(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -295,7 +298,7 @@ def main():
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
 		"env-set", "gettime", "settime", "get-usb-mode",
-		"set-usb-mode", "snkey", "get-maxpayload",
+		"set-usb-mode", "snkey", "get-maxpayload", "get",
 		"sm2cert", "rki", "lki", "telnetd", "switch-channel"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()

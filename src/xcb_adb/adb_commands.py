@@ -532,6 +532,27 @@ class AdbCommands(object):
         
         reply = b"".join(connection.ReadUntilClose())
         print(reply.decode("utf-8", errors="replace").strip())
+        
+    def Snkey(self, options, timeout_ms=None):
+        """ snkey_service something something, requires an option parameter
+        	"get-state", "set-state" or "export"
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'snkey:', timeout_ms=timeout_ms)
+        option = b''
+        if options:
+        	option += str(options[0]).encode("utf-8")
+        connection.Write(option)
+        
+        if options[0] == "set-state":
+        	if len(options) == 1:
+        	    print("[!] Missing value for set-state!")
+        	    return
+        	else:
+        	    state = b'' + str(options[1]).encode("utf-8")
+        	    connection.Write(state)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print(reply.decode("utf-8", errors="replace"))
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

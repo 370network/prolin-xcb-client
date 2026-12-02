@@ -238,6 +238,9 @@ def handle_command(args, extra_args):
 		
 	elif command == 'set-usb-mode':
 		device.SetUSBmode(options=extra_args)
+		
+	elif command == 'snkey':
+		device.Snkey(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -274,7 +277,7 @@ def main():
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
 		"env-set", "gettime", "settime", "get-usb-mode",
-		"set-usb-mode"
+		"set-usb-mode", "snkey"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

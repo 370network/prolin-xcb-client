@@ -626,6 +626,19 @@ class AdbCommands(object):
         except KeyboardInterrupt:
             pass
 
+    def Switchchannel(self, options, timeout_ms=None):
+        """ Switch channel (xcb) between "lan" and "usb"
+        	This one seems to reliably switch only from USB to LAN 
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'switch-channel:', timeout_ms=timeout_ms)
+        key = b' '
+        if options:
+             key = str(options[0]).encode("ascii")
+        connection.Write(key)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print(reply.decode("utf-8", errors="replace").strip())
+
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command
             on the device, returning all output.

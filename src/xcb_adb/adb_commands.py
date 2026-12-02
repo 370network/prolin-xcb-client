@@ -29,6 +29,8 @@ import posixpath
 import re
 import struct
 from datetime import datetime
+import threading
+import sys
 
 from xcb_adb import adb_protocol
 from xcb_adb import common
@@ -597,6 +599,32 @@ class AdbCommands(object):
         
         reply = b"".join(connection.ReadUntilClose())
         print(reply.decode("utf-8", errors="replace").strip())
+        
+    def Telnetd(self, options, timeout_ms=None):
+        """ Start telnet shell from XCB
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'telnetd:', timeout_ms=timeout_ms)
+        stop_event = threading.Event()
+
+        def _reader():
+            try:
+                for chunk in connection.ReadUntilClose():
+                    sys.stdout.buffer.write(chunk)
+                    sys.stdout.buffer.flush()
+            except Exception as exc:
+                print(f"\n[!] Error: {exc}")
+    
+        reader_thread = threading.Thread(target=_reader, daemon=True)
+        reader_thread.start()
+    
+        try:
+            while not stop_event.is_set():
+                line = sys.stdin.buffer.readline()
+                if not line:
+                    break
+                connection.Write(line)
+        except KeyboardInterrupt:
+            pass
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

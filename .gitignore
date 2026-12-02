@@ -10,3 +10,5 @@ bin/
 lib/
 pyvenv.cfg 
 *.egg-info*
+
+.xcb_config

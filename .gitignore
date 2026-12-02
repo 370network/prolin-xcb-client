@@ -5,3 +5,8 @@ dumps
 result
 .DS_Store
 ._*
+
+bin/
+lib/
+pyvenv.cfg 
+*.egg-info*

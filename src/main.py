@@ -226,6 +226,12 @@ def handle_command(args, extra_args):
 		
 	elif command == 'env-set':
 		device.Envset(options=extra_args)
+		
+	elif command == 'gettime':
+		device.Gettime(options=extra_args)
+		
+	elif command == 'settime':
+		device.Settime(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -261,7 +267,7 @@ def main():
 		"ls", "pull", "push", "logcat", "forward",
 		"get-state", "dump", "reboot", "devinfo",
 		"disableme", "blink", "framebuffer", "env-get",
-		"env-set"
+		"env-set", "gettime", "settime"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

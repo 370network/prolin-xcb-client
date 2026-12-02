@@ -28,6 +28,7 @@ import socket
 import posixpath
 import re
 import struct
+from datetime import datetime
 
 from xcb_adb import adb_protocol
 from xcb_adb import common
@@ -474,7 +475,7 @@ class AdbCommands(object):
         connection.Write(key)
         
         reply = b"".join(connection.ReadUntilClose())
-        print (reply.decode("utf-8", errors="replace"))
+        print(reply.decode("utf-8", errors="replace"))
 
     def Envset(self, options, timeout_ms=None):
         """ Sets a registry/"environment" property value
@@ -491,6 +492,28 @@ class AdbCommands(object):
         reply = b"".join(connection.ReadUntilClose())
         print (reply.decode("utf-8", errors="replace"))
 
+    def Gettime(self, options, timeout_ms=None):
+        """ Gets time from the terminal
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'gettime:', timeout_ms=timeout_ms)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace"))
+        
+    def Settime(self, options, timeout_ms=None):
+        """ Sets time on the terminal
+        	uses YYYYMMDDHHMMSS<optional timezone?> as the format on the payload
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'settime:', timeout_ms=timeout_ms)
+        timeobj = datetime.now()
+        time = timeobj.strftime("%Y%m%d%H%M%S").encode("utf-8")
+        if options:
+            time = options[0].encode("utf-8")
+        print(f"[*] Setting time to: {time.decode('utf-8')}")
+        connection.Write(time)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace").strip())
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

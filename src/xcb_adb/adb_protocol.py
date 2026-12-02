@@ -439,6 +439,17 @@ class AdbMessage(object):
             timeout_ms=timeout_ms)
         for data in connection.ReadUntilClose():
             yield data.decode('utf8')
+            
+    #HACK HACK
+    @classmethod
+    def StreamingCommandNoDecode(cls, usb, service, command='', timeout_ms=None):
+        if not isinstance(command, bytes):
+            command = command.encode('utf8')
+        connection = cls.Open(
+            usb, destination=b'%s:%s' % (service, command),
+            timeout_ms=timeout_ms)
+        for data in connection.ReadUntilClose():
+            yield data
 
     @classmethod
     def InteractiveShellCommand(cls, conn, cmd=None, strip_cmd=True, delim=None, strip_delim=True, clean_stdout=True):

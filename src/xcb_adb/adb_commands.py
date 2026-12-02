@@ -26,6 +26,8 @@ import io
 import os
 import socket
 import posixpath
+import re
+import struct
 
 from xcb_adb import adb_protocol
 from xcb_adb import common
@@ -407,6 +409,51 @@ class AdbCommands(object):
         """ Presumably blinks the LEDs on the terminal (not applicable to the S920)
         """
         return self.protocol_handler.Command(self._handle, service=b'blink')
+
+    def Framebuffer(self, options, timeout_ms=None):
+        """ Takes a screen grab of the device
+        """
+        data = self.protocol_handler.StreamingCommandNoDecode(self._handle, service=b"framebuffer")
+        if not data:
+            return False
+        raw_data = b"".join(data)
+        
+        #bmp 565 handling
+        width, height = struct.unpack_from("<II", raw_data, offset=12)
+        print(f"[*] Resolution: {width}x{height}")
+		
+        row_stride = width * 2
+        row_padding = (4 - row_stride % 4) % 4
+        padded_row_stride = row_stride + row_padding
+        image_size = padded_row_stride * height
+        file_size = 66 + image_size
+        
+        bmp_file_header = struct.pack("<2sIHHI", b"BM", file_size, 0, 0, 66)
+        bmp_info_header = struct.pack("<IiiHHIIiiII", 40, width, -height, 1, 16, 3, image_size, 0, 0, 0, 0,)
+        rgb565_masks = struct.pack("<III", 0xF800, 0x07E0, 0x001F)
+
+        bmp_data = bytearray(bmp_file_header + bmp_info_header + rgb565_masks)
+        for row in range(height):
+            start = row * row_stride
+            bmp_data.extend(raw_data[52:52+(width*height*2)][start:start+row_stride])
+		
+        #do path and write                    
+        if options:
+            dest_file = open(options[0], "wb")
+        else:
+            pattern = re.compile(r"^screenshot_(\d+)\.bmp$")
+            max_index = 0
+            for entry in os.listdir("."):
+                if os.path.isfile(entry):
+                    match = pattern.match(entry)
+                    if match:
+                        max_index = max(max_index, int(match.group(1)))
+        
+            dest_file = open(f"screenshot_{max_index + 1}.bmp", "wb")
+        
+        dest_file.write(bmp_data)
+        print(f"[+] Framebuffer grabbed as {dest_file.name}")
+        return True
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

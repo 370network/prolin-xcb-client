@@ -217,6 +217,9 @@ def handle_command(args, extra_args):
 
 	elif command == 'blink':
 		device.Blink()
+		
+	elif command == 'framebuffer':
+		device.Framebuffer(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -250,7 +253,8 @@ def main():
 	parser.add_argument('-r', "--retry", type=int, default=5, dest="retry", help="How many connections retries to attempt")
 	parser.add_argument("command", choices=[
 		"ls", "pull", "push", "logcat", "forward",
-		"get-state", "dump", "reboot", "devinfo", "disableme", "blink"
+		"get-state", "dump", "reboot", "devinfo",
+		"disableme", "blink", "framebuffer"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

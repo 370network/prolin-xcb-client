@@ -8,7 +8,9 @@ if [ -z "${env_xcb:-}" ]; then
 fi
 
 env_xcb_args=""
-. ./bin/activate
+if [ -f bin/activate ]; then
+	. ./bin/activate
+fi
 
 paxreconfigure() {
 	echo   "[*] Please enter an address for the device. You can use one of the following examples:"

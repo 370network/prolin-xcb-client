@@ -3,3 +3,5 @@
 __pycache__
 dumps
 result
+.DS_Store
+._*

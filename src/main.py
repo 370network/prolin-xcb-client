@@ -220,6 +220,12 @@ def handle_command(args, extra_args):
 		
 	elif command == 'framebuffer':
 		device.Framebuffer(options=extra_args)
+		
+	elif command == 'env-get':
+		device.Envget(options=extra_args)
+		
+	elif command == 'env-set':
+		device.Envset(options=extra_args)
 
 	elif command == 'get-state':
 		state = device.GetState()
@@ -254,7 +260,8 @@ def main():
 	parser.add_argument("command", choices=[
 		"ls", "pull", "push", "logcat", "forward",
 		"get-state", "dump", "reboot", "devinfo",
-		"disableme", "blink", "framebuffer"
+		"disableme", "blink", "framebuffer", "env-get",
+		"env-set"
 	], help="What command to run")
 	args, extra_args = parser.parse_known_args()
 

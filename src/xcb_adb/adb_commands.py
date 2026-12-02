@@ -393,7 +393,10 @@ class AdbCommands(object):
           timeout_ms: Maximum time to allow the command to run.
         """
         connection = self.protocol_handler.Open(self._handle, destination=b"logcat:",timeout_ms=timeout_ms)
-        connection.Write(b" {options[0]}")
+        arguments = b' '
+        if options:
+        	arguments += str(options[0]).encode("utf-8")
+        connection.Write(arguments)
         
         for chunk in connection.ReadUntilClose():
             if not chunk:
@@ -460,6 +463,34 @@ class AdbCommands(object):
         dest_file.write(bmp_data)
         print(f"[+] Framebuffer grabbed as {dest_file.name}")
         return True
+
+    def Envget(self, options, timeout_ms=None):
+        """ Gets a registry/"environment" property value
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'env-get:', timeout_ms=timeout_ms)
+        key = b' '
+        if options:
+        	key += str(options[0]).encode("utf-8")
+        connection.Write(key)
+        
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace"))
+
+    def Envset(self, options, timeout_ms=None):
+        """ Sets a registry/"environment" property value
+        """
+        connection = self.protocol_handler.Open(self._handle, destination=b'env-set:', timeout_ms=timeout_ms)
+        key = b''
+        val = b''
+        if options:
+        	key += str(options[0]).encode("utf-8")
+        	val += str(options[1]).encode("utf-8")
+        packet = (bytes([len(key)]) + key + bytes([len(val)]) + val)
+        connection.Write(packet)
+
+        reply = b"".join(connection.ReadUntilClose())
+        print (reply.decode("utf-8", errors="replace"))
+
 
     def InteractiveShell(self, cmd=None, strip_cmd=True, delim=None, strip_delim=True):
         """Get stdout from the currently open interactive shell and optionally run a command

@@ -392,8 +392,14 @@ class AdbCommands(object):
           options: Arguments to pass to 'logcat'.
           timeout_ms: Maximum time to allow the command to run.
         """
-        return self.protocol_handler.StreamingCommand(
-        	self._handle, service=b'logcat', timeout_ms=timeout_ms)
+        connection = self.protocol_handler.Open(self._handle, destination=b"logcat:",timeout_ms=timeout_ms)
+        connection.Write(b" {options[0]}")
+        
+        for chunk in connection.ReadUntilClose():
+            if not chunk:
+                continue
+            yield chunk.decode("utf-8", errors="replace").strip()
+            
         
     def Devinfo(self, timeout_ms=None):
         """ Fetches terminal devinfo
@@ -409,7 +415,7 @@ class AdbCommands(object):
         """ Presumably blinks the LEDs on the terminal (not applicable to the S920)
         """
         return self.protocol_handler.Command(self._handle, service=b'blink')
-
+        
     def Framebuffer(self, options, timeout_ms=None):
         """ Takes a screen grab of the device
         """

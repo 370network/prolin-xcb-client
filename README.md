@@ -30,6 +30,10 @@ on all platforms to get the necessary commands and helpers.
 This is the current script parameter list, it includes additional operations that we didn't translate into commands as their usage is rarely justified for normal usage.
 ```tsx
 paxclient [-h] [-s SERIAL] [-c IP] [-t TIMEOUT] [-r RETRY]
+
+or you can even use
+
+xcb [-h] [-s SERIAL] [-c IP] [-t TIMEOUT] [-r RETRY]
 Arguments:
   -h   Shows the help list
   -s   Use a specific serial port for connecting to the device

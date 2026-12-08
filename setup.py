@@ -12,6 +12,6 @@ setup(
 		"pyserial",
 	],
 	entry_points={
-		'console_scripts': ['paxclient=main:main'],
+		'console_scripts': ['paxclient=main:main', 'xcb=main:main'],
 	}
 )
